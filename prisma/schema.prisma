@@ -1,0 +1,74 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id           Int       @id @default(autoincrement())
+  username     String    @unique
+  email        String    @unique
+  mobile       String?
+  passwordHash String
+  createdAt    DateTime  @default(now())
+  companies    Company[]
+}
+
+model Company {
+  id                  Int      @id @default(autoincrement())
+  userId              Int
+  user                User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  companyName         String
+  authorizedSignatory String?
+  address             String?
+  city                String?
+  email               String?
+  website             String?
+  mobilePhone         String?
+  officePhone         String?
+  logo                String?
+  notes               String?
+  gstin               String?
+  registrationType    String?
+  state               String?
+  stateCode           String?
+  pan                 String?
+
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  items               Item[]
+}
+
+model Item {
+  id                 Int      @id @default(autoincrement())
+  companyId          Int
+  company            Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  itemName           String
+  aliasSku           String?
+  itemGroupCategory  String?
+  uom                String
+  hsnCode            String
+  taxability         String   @default("taxable")
+  gstRate            Int      @default(18)
+  cessPercent        Float    @default(0)
+  salesPrice         Float
+  purchasePrice      Float    @default(0)
+  taxInclusive       Boolean  @default(false)
+  openingQuantity    Float    @default(0)
+  valuationRate      Float    @default(0)
+  openingValue       Float    @default(0)
+  reorderLevel       Float    @default(0)
+  lowStockAlert      Float    @default(0)
+  maintainBatch      Boolean  @default(false)
+  maintainExpiry     Boolean  @default(false)
+  description        String?
+
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+}

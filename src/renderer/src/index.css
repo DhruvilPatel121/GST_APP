@@ -1,0 +1,337 @@
+@import "tailwindcss";
+
+:root {
+  --color-primary: #1976D2;
+  --color-primary-dark: #0D47A1;
+  --color-primary-light: #E3F2FD;
+  --color-accent: #BBDEFB;
+  --color-surface: #FFFFFF;
+  --color-surface-alt: #F8FAFC;
+  --color-surface-hover: #F1F5F9;
+  --color-border: #E2E8F0;
+  --color-text-primary: #1E293B;
+  --color-text-secondary: #64748B;
+  --color-text-disabled: #94A3B8;
+  --color-danger: #EF5353;
+  --color-success: #4CAF50;
+  --color-warning: #FF9800;
+}
+
+/* Dark mode color overrides */
+.dark {
+  --color-primary: #1D4ED8;
+  --color-primary-dark: #3B82F6;
+  --color-primary-light: #1E293B;
+  --color-accent: #334155;
+  --color-surface: #0F172A;
+  --color-surface-alt: #1E293B;
+  --color-surface-hover: #334155;
+  --color-border: #475569;
+  --color-text-primary: #F1F5F9;
+  --color-text-secondary: #CBD5E1;
+  --color-text-disabled: #64748B;
+  --color-danger: #F87171;
+  --color-success: #34D399;
+  --color-warning: #FBBF24;
+  --color-primary-active: #60A5FA;
+}
+
+/* Global styles for smooth transitions */
+*,
+*::before,
+*::after {
+  transition: background-color 0.2s ease-in-out,
+              border-color 0.2s ease-in-out,
+              color 0.2s ease-in-out,
+              box-shadow 0.2s ease-in-out;
+}
+
+/* Base body styles */
+body {
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+  padding: 0;
+}
+
+/* HTML and root element */
+html {
+  height: 100%;
+  background-color: var(--color-surface);
+}
+
+#root {
+  min-height: 100vh;
+  background-color: var(--color-surface);
+}
+
+/* Scrollbar styling for light mode */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-surface-alt);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-disabled);
+}
+
+/* Scrollbar styling for dark mode */
+.dark ::-webkit-scrollbar {
+  width: 8px;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: var(--color-surface-alt);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-disabled);
+}
+
+/* Focus styles that adapt to theme */
+.focus-visible:focus-visible,
+*:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Remove default focus outline */
+*:focus {
+  outline: none;
+}
+
+/* Selection styles */
+::selection {
+  background-color: var(--color-primary);
+  color: white;
+}
+
+.dark ::selection {
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+}
+
+/* Input placeholder styles */
+input::placeholder,
+textarea::placeholder {
+  color: var(--color-text-disabled);
+  opacity: 1;
+}
+
+/* Button reset */
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* Link styles */
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--color-primary-dark);
+}
+
+/* Form element base styles */
+input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* Disabled element styles */
+[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Dark mode body background  */
+.dark body {
+  background-color: var(--color-surface);
+}
+
+/* Ensure all elements inherit theme properly */
+.dark * {
+  border-color: var(--color-border);
+}
+
+/* Enhanced active state utilities */
+.text-primary-active {
+  color: var(--color-primary-active);
+}
+
+.border-primary-active {
+  border-color: var(--color-primary-active);
+}
+
+/* Custom utility classes */
+.bg-surface { background-color: var(--color-surface); }
+.bg-surface-alt { background-color: var(--color-surface-alt); }
+.bg-surface-hover { background-color: var(--color-surface-hover); }
+.text-text-primary { color: var(--color-text-primary); }
+.text-text-secondary { color: var(--color-text-secondary); }
+.text-text-disabled { color: var(--color-text-disabled); }
+.text-primary { color: var(--color-primary); }
+.border-border { border-color: var(--color-border); }
+
+/* Specific dark mode overrides for better contrast */
+.dark .text-primary {
+  color: var(--color-primary-active) !important;
+}
+
+.dark .border-primary {
+  border-color: var(--color-primary-active) !important;
+}
+
+.dark .bg-primary\/5 {
+  background-color: rgba(96, 165, 250, 0.1) !important;
+}
+
+/* Tab icons color  */
+.dark .text-primary svg {
+  color: var(--color-primary-active) !important;
+}
+
+/* Sidebar active state - main items */
+.dark .MuiListItemButton-root[style*="color: var(--color-primary)"],
+.dark .MuiListItemButton-root[style*="color:var(--color-primary)"] {
+  color: var(--color-primary-active) !important;
+}
+
+.dark .MuiListItemButton-root[style*="color: var(--color-primary)"] .MuiListItemIcon-root,
+.dark .MuiListItemButton-root[style*="color:var(--color-primary)"] .MuiListItemIcon-root {
+  color: var(--color-primary-active) !important;
+}
+
+/* Sidebar active state - all items */
+.dark aside .MuiListItemButton-root.Mui-selected,
+.dark aside .MuiListItemButton-root[aria-selected="true"] {
+  color: var(--color-primary-active) !important;
+}
+
+.dark aside .MuiListItemButton-root.Mui-selected .MuiListItemIcon-root,
+.dark aside .MuiListItemButton-root[aria-selected="true"] .MuiListItemIcon-root {
+  color: var(--color-primary-active) !important;
+}
+
+/* Additional selectors for inline styles */
+.dark aside [style*="color: var(--color-primary)"],
+.dark aside [style*="color:var(--color-primary)"] {
+  color: var(--color-primary-active) !important;
+}
+
+/* Target all sidebar active items */
+.dark aside .MuiListItemButton-root[style*="primary"] {
+  color: var(--color-primary-active) !important;
+}
+
+.dark aside .MuiListItemButton-root[style*="primary"] .MuiListItemIcon-root {
+  color: var(--color-primary-active) !important;
+}
+
+/* Target nested sidebar items */
+.dark .MuiList-root .MuiListItemButton-root[style*="primary"] {
+  color: var(--color-primary-active) !important;
+}
+
+.dark .MuiList-root .MuiListItemButton-root[style*="primary"] .MuiListItemIcon-root {
+  color: var(--color-primary-active) !important;
+}
+
+/* Dark Mode Tab Close Icon  */
+.dark .MuiIconButton-root .MuiSvgIcon-root {
+  color: var(--color-text-primary) !important;
+}
+
+.dark .MuiIconButton-root:hover {
+  background-color: var(--color-surface-hover) !important;
+}
+
+.dark .MuiIconButton-root:hover .MuiSvgIcon-root {
+  color: var(--color-text-primary) !important;
+}
+
+.dark .MuiIconButton-root[style*="rgba(0,0,0,0.08)"]:hover {
+  background-color: var(--color-surface-hover) !important;
+}
+
+/* Override for tab close button */
+.dark .text-primary .MuiIconButton-root:hover .MuiSvgIcon-root {
+  color: var(--color-primary-active) !important;
+}
+
+/* Ensure all icons in dark mode use proper colors */
+.dark .MuiSvgIcon-root {
+  color: inherit !important;
+}
+
+/* TablePagination Dropdown Text Color  */
+.MuiTablePagination-root .MuiTablePagination-select {
+  color: var(--color-text-primary) !important;
+}
+
+.MuiTablePagination-root .MuiSvgIcon-root {
+  color: var(--color-text-secondary);
+}
+
+.MuiTablePagination-root .MuiTablePagination-select-popper {
+  background-color: var(--color-surface);
+}
+
+/* Dark Mode Dialog */
+.dark .MuiDialog-paper {
+  background-color: var(--color-surface) !important;
+  color: var(--color-text-primary) !important;
+  border-color: var(--color-border) !important;
+}
+
+.dark .MuiDialogTitle-root {
+  color: var(--color-text-primary) !important;
+}
+
+.dark .MuiDialogContent-root {
+  color: var(--color-text-secondary) !important;
+}
+
+.dark .MuiDialogContent-root p {
+  color: inherit !important;
+}
+
+.dark .MuiDialogTitle-root p {
+  color: inherit !important;
+}
+
+/* Dark Mode Warning Icon Backgrounds */
+.dark .bg-red-50 {
+  background-color: rgba(239, 68, 68, 0.1) !important;
+}
+
+.dark .bg-amber-50 {
+  background-color: rgba(245, 158, 11, 0.1) !important;
+}
+
+/* Dark Mode Dialog Backdrop */
+.dark .MuiBackdrop-root {
+  background-color: rgba(15, 23, 42, 0.7) !important;
+}
